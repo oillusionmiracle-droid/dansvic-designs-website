@@ -21,7 +21,6 @@ export function Hero({ content }: Props) {
       <div className="hero-image-shade"/>
       <span className="hero-image-index">01 / THE ART OF DETAIL</span>
       <div className="hero-image-caption"><span>Nigerian heritage.<br/><em>A modern point of view.</em></span><ArrowUpRight size={30}/></div>
-      {imageFor(content,"image_hero") === "/images/editorial/31485660.webp" && <span className="photo-credit">Style inspiration · Muhammad-Taha Ibrahim / Pexels</span>}
     </div>
     <div className="hero-side-label" aria-hidden>MADE OF CULTURE. MADE FOR YOU.</div>
   </section>;
