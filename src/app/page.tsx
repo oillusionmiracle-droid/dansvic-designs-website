@@ -7,6 +7,7 @@ import { getSiteContent, getFaqs } from "@/lib/content";
 import { Hero } from "@/components/home/Hero";
 import { Newsletter } from "@/components/home/Newsletter";
 import { HomeFaq } from "@/components/home/HomeFaq";
+import { HomeSearch } from "@/components/home/HomeSearch";
 import { DesignGrid } from "@/components/designs/DesignGrid";
 import { Container } from "@/components/ui/Section";
 
@@ -31,7 +32,8 @@ export default async function HomePage() {
   const faqs = faqRows.length ? faqRows.slice(0, 6).map((f) => ({ id: f.id, q: f.question, a: f.answer })) : FALLBACK_FAQS;
   return <>
     <Hero content={content} categories={categories} previews={[]}/>
-    <div className="craft-strip"><span>EMBROIDERY</span><span className="craft-star">✳</span><span>MONOGRAMMING</span><span className="craft-star">✳</span><span>PRINT DESIGN</span><span className="craft-star">✳</span><span>MADE TO BE WORN</span></div>
+    <HomeSearch/>
+    <div className="craft-strip"><div className="craft-track"><div className="craft-track-half"><span>EMBROIDERY</span><span className="craft-star">✳</span><span>MONOGRAMMING</span><span className="craft-star">✳</span><span>PRINT DESIGN</span><span className="craft-star">✳</span><span>MADE TO BE WORN</span><span className="craft-star">✳</span><span>EMBROIDERY</span><span className="craft-star">✳</span><span>MONOGRAMMING</span><span className="craft-star">✳</span><span>PRINT DESIGN</span><span className="craft-star">✳</span><span>MADE TO BE WORN</span><span className="craft-star">✳</span></div><div className="craft-track-half" aria-hidden="true"><span>EMBROIDERY</span><span className="craft-star">✳</span><span>MONOGRAMMING</span><span className="craft-star">✳</span><span>PRINT DESIGN</span><span className="craft-star">✳</span><span>MADE TO BE WORN</span><span className="craft-star">✳</span><span>EMBROIDERY</span><span className="craft-star">✳</span><span>MONOGRAMMING</span><span className="craft-star">✳</span><span>PRINT DESIGN</span><span className="craft-star">✳</span><span>MADE TO BE WORN</span><span className="craft-star">✳</span></div></div></div>
     <Container className="editorial-section">
       <div className="section-heading"><div><p className="eyebrow">FIND YOUR NEXT IDEA</p><h2>Good things start<br/>with <em>a little detail.</em></h2></div><p className="section-intro">For the tailor, the maker, the one with a vision. Explore artwork by craft and find a starting point that feels like you.</p></div>
       <div className="grid md:grid-cols-2 gap-6 mt-10">{collections.map(c=><Link key={c.n} href={c.href} className="collection-card group"><div className="collection-image"><Image src={imageFor(content,c.n === "01" ? "image_collection_embroidery" : "image_collection_print")} alt={c.title} fill sizes="(max-width:768px) 100vw,50vw" className="object-cover transition-transform duration-700 group-hover:scale-105"/><span className="collection-number">{c.n}</span><span className="collection-arrow"><ArrowUpRight size={24}/></span></div><div className="pt-6"><p className="eyebrow">{c.tag}</p><h3>{c.title}</h3><p className="mt-2 text-ink-3 max-w-md">{c.text}</p></div></Link>)}</div>

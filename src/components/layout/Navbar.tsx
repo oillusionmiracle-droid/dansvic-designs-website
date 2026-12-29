@@ -1,9 +1,9 @@
 "use client";
 import { Logo } from "@/components/ui/Logo";
 import Link from "next/link";
-import { usePathname, useRouter } from "next/navigation";
+import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { Search, Menu, X, ArrowUpRight } from "lucide-react";
+import { Menu, X, ArrowUpRight } from "lucide-react";
 import { ThemeToggle } from "./ThemeToggle";
 
 type Props = { user: { name: string; role: string } | null; announcement: { message: string; linkUrl: string | null; linkLabel: string | null } | null };
@@ -19,20 +19,14 @@ const links = [
 ];
 
 export function Navbar({ user }: Props) {
-  const path = usePathname(), router = useRouter();
+  const path = usePathname();
   const [open, setOpen] = useState(false);
-  const [q, setQ] = useState("");
   useEffect(() => { setOpen(false); }, [path]);
   useEffect(() => {
     const key = (e: KeyboardEvent) => { if (e.key === "Escape") setOpen(false); };
     document.addEventListener("keydown", key);
     return () => document.removeEventListener("keydown", key);
   }, []);
-  function search(e: React.FormEvent) {
-    e.preventDefault();
-    setOpen(false);
-    router.push("/designs?q=" + encodeURIComponent(q.slice(0, 120)));
-  }
   const menuLinks = [
     ...links,
     { href: user ? "/account" : "/login", label: user ? "My account" : "Log in" },
@@ -42,11 +36,7 @@ export function Navbar({ user }: Props) {
     <header className="site-header">
       <div className="top-note">A little culture. A lot of detail. <Link href="/contact">Custom design enquiries <ArrowUpRight size={12} /></Link></div>
       <div className="nav-inner">
-        <Link href="/" aria-label="Dansvic Designs home" className="shrink-0"><Logo className="h-10 w-auto sm:h-11" /></Link>
-        <form onSubmit={search} className="nav-search-pill" role="search">
-          <input aria-label="Search designs" placeholder="Search designs" value={q} maxLength={120} onChange={(e) => setQ(e.target.value)} />
-          <button type="submit" aria-label="Submit search"><Search size={19} /></button>
-        </form>
+        <Link href="/" aria-label="Dansvic Designs home" className="shrink-0"><Logo className="h-8 w-auto sm:h-10 lg:h-11" /></Link>
         <div className="nav-actions">
           <span className="hidden md:block"><ThemeToggle /></span>
           <Link href={user ? "/account" : "/login"} className="nav-login">{user ? "Account" : "Log In"}</Link>
